@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Gateway/" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Cart/" />
+  <Folder Name="/src/Services/Products/">
+    <Project Path="Products.API/Products.API.csproj" />
+    <Project Path="Products.Domain/Products.Domain.csproj" />
+    <Project Path="Products.Application/Products.Application.csproj" />
+    <Project Path="Products.Infrastructure/Products.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+  
+</Solution>
