@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Products.Application.Products.CreateProduct;
+using Products.Application.Products.GetProduct;
 
 namespace Products.API.Controllers
 {
@@ -30,8 +31,8 @@ namespace Products.API.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(Guid id)
         {
-            // Query futura
-            return Ok();
+            var result = await _mediator.Send(new GetProductQuery(id));
+            return Ok(result);
         }
     }
 

@@ -23,12 +23,21 @@ namespace Products.Application.Products.CreateProduct
             CreateProductCommand request,
             CancellationToken ct)
         {
+
+            var validation = new CreateProductValidator();
+            var validationResult = await validation.ValidateAsync(request, ct);
+
+            if (!validationResult.IsValid)
+            {
+                throw new ArgumentException("Invalid product data");
+            }
+
             var product = new Product(
                 Guid.NewGuid(),
                 request.Name,
                 request.Price,
                 request.Description,
-                request.Category);
+                request.Category);            
 
             await _repo.CreateAsync(product, ct);
 
