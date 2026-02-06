@@ -20,6 +20,16 @@ services:
     ports:
       - "27017:27017"
 
+  postgres:
+    container_name: "postgres"
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: cartdb
+    ports:
+      - "5432:5432"
+
   rabbitmq:
     container_name: "rabbitmq"
     image: "rabbitmq:3-management"
