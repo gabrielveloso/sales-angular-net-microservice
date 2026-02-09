@@ -6,6 +6,9 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Products.Application.Products.CreateProduct;
 using Products.Application.Products.GetProduct;
+using Products.Application.Products.UpdateProduct;
+using Products.Application.Products.DeleteProduct;
+using Products.Application.Products.GetAllProducts;
 
 namespace Products.API.Controllers
 {
@@ -21,8 +24,7 @@ namespace Products.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(
-            CreateProductCommand cmd)
+        public async Task<IActionResult> Create(CreateProductCommand cmd)
         {
             var id = await _mediator.Send(cmd);
             return CreatedAtAction(nameof(Get), new { id }, null);
@@ -34,6 +36,31 @@ namespace Products.API.Controllers
             var result = await _mediator.Send(new GetProductQuery(id));
             return Ok(result);
         }
-    }
 
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var result = await _mediator.Send(new GetAllProductsQuery());
+            return Ok(result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(Guid id, UpdateProductCommand command)
+        {
+            if (id != command.Id)
+            {
+                return BadRequest("ID mismatch");
+            }
+
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var result = await _mediator.Send(new DeleteProductCommand(id));
+            return Ok(result);
+        }
+    }
 }

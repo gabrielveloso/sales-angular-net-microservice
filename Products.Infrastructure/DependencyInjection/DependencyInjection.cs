@@ -1,4 +1,5 @@
 using MassTransit;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Products.Domain.Interfaces;
 using Products.Infrastructure.Messaging;
@@ -17,17 +18,28 @@ namespace Products.Infrastructure.DependencyInjection
         }
 
         public static IServiceCollection AddRabbitMQ(
-        this IServiceCollection services)
+        this IServiceCollection services,
+        IConfiguration configuration)
         {
             services.AddMassTransit(x =>
             {
+                x.SetKebabCaseEndpointNameFormatter();
                 x.UsingRabbitMq((ctx, cfg) =>
                 {
-                    cfg.Host("rabbitmq");
+                    var host = configuration["RabbitMQ:Host"] ?? "rabbitmq";
+                    var virtualHost = configuration["RabbitMQ:VirtualHost"] ?? "/";
+                    var username = configuration["RabbitMQ:Username"] ?? "guest";
+                    var password = configuration["RabbitMQ:Password"] ?? "guest";
+
+                    cfg.Host(host, virtualHost, h =>
+                    {
+                        h.Username(username);
+                        h.Password(password);
+                    });
                 });
             });
 
-            services.AddTransient<IEventBus, EventBus>();
+            services.AddScoped<IEventBus, EventBus>();
 
 
             return services;

@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using MassTransit;
 using Products.Domain.Interfaces;
 
@@ -18,6 +14,6 @@ namespace Products.Infrastructure.Messaging
         public Task Publish<T>(T message, CancellationToken cancellationToken = default) where T : class
         {
             return _publishEndpoint.Publish(message, cancellationToken);
-        }        
+        }
     }
 }

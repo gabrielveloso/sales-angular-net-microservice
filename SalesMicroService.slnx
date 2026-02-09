@@ -2,7 +2,7 @@
   <Folder Name="/src/" />
   <Folder Name="/src/Gateway/" />
   <Folder Name="/src/Services/" />
-  <Folder Name="/src/Services/Cart/" >
+  <Folder Name="/src/Services/Cart/">
     <Project Path="Cart.API/Cart.API.csproj" />
     <Project Path="Cart.Application/Cart.Application.csproj" />
     <Project Path="Cart.Domain/Cart.Domain.csproj" />
@@ -14,9 +14,8 @@
     <Project Path="Products.Application/Products.Application.csproj" />
     <Project Path="Products.Infrastructure/Products.Infrastructure.csproj" />
   </Folder>
-
-  <Project Path="docker-compose.dcproj">
-    <Build />
-  </Project>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="BuildingBlocks.Contracts/BuildingBlocks.Contracts.csproj" />
+  </Folder>
   
 </Solution>

@@ -9,17 +9,21 @@ namespace Cart.Infrastructure
 {
     public class CartDbContext : DbContext
 {
+    public CartDbContext(DbContextOptions<CartDbContext> options) : base(options)
+    {
+    }
+
     public DbSet<CartEntity> Carts => Set<CartEntity>();
     public DbSet<ProductCache> ProductCache => Set<ProductCache>();
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
-        mb.Entity<CartEntity>()
-          .HasMany(c => c.Items)
-          .WithOne();
-
+        
         mb.Entity<CartEntity>()
           .OwnsMany(c => c.Items);
+
+        mb.Entity<ProductCache>()
+          .HasKey(p => p.ProductId);
     }
 }
 

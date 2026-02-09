@@ -1,18 +1,23 @@
-using MediatR;
 using Cart.Domain.Entities;
 using Cart.Domain.Interfaces;
 using FluentValidation;
+using MediatR;
 
 namespace Cart.Application.Carts.AddProductToCart
 {
     public class AddProductToCartHandler : IRequestHandler<AddProductToCartCommand, AddProductToCartResult>
     {
         private readonly ICartRepository _cartRepository;
+        private readonly IProductCacheRepository _productCacheRepository;
         private readonly IValidator<AddProductToCartCommand> _validator;
 
-        public AddProductToCartHandler(ICartRepository cartRepository, IValidator<AddProductToCartCommand> validator)
+        public AddProductToCartHandler(
+            ICartRepository cartRepository,
+            IProductCacheRepository productCacheRepository,
+            IValidator<AddProductToCartCommand> validator)
         {
             _cartRepository = cartRepository;
+            _productCacheRepository = productCacheRepository;
             _validator = validator;
         }
 
@@ -26,11 +31,18 @@ namespace Cart.Application.Carts.AddProductToCart
             if (cart == null)
                 throw new ArgumentException("Cart not found");
 
+            var cachedProduct = await _productCacheRepository.GetByIdAsync(request.ProductId, cancellationToken);
+            if (cachedProduct is null)
+            {
+                throw new ArgumentException("Product not found in cache");
+            }
+
             var cartItem = new CartItem
             {
-                ProductId = request.ProductId,
-                Name = request.ProductName,
-                Price = request.Price,
+                ProductId = cachedProduct.ProductId,
+                Name = cachedProduct.Name,
+                UnitPrice = cachedProduct.Price,
+                Quantity = request.Quantity
             };
 
             cart.AddItem(cartItem);

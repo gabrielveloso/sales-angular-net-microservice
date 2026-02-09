@@ -12,19 +12,22 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Products.API/Products.API.csproj", "Products.API/"]
-RUN dotnet restore "./Products.API/Products.API.csproj"
+COPY ["Cart.API/Cart.API.csproj", "Cart.API/"]
+COPY ["Cart.Application/Cart.Application.csproj", "Cart.Application/"]
+COPY ["Cart.Domain/Cart.Domain.csproj", "Cart.Domain/"]
+COPY ["Cart.Infrastructure/Cart.Infrastructure.csproj", "Cart.Infrastructure/"]
+RUN dotnet restore "./Cart.API/Cart.API.csproj"
 COPY . .
-WORKDIR "/src/Products.API"
-RUN dotnet build "./Products.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/Cart.API"
+RUN dotnet build "./Cart.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # Esta fase é usada para publicar o projeto de serviço a ser copiado para a fase final
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Products.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./Cart.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # Esta fase é usada na produção ou quando executada no VS no modo normal (padrão quando não está usando a configuração de Depuração)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Products.API.dll"]
+ENTRYPOINT ["dotnet", "Cart.API.dll"]

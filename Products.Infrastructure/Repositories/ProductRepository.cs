@@ -24,6 +24,18 @@ namespace Products.Infrastructure.Repositories
             => _context.Products
                 .Find(x => x.Id == id)
                 .FirstOrDefaultAsync(cancellationToken);
-    }
 
+        public async Task<IEnumerable<Product>> GetAllAsync(CancellationToken cancellationToken = default)
+            => await _context.Products
+                .Find(_ => true)
+                .ToListAsync(cancellationToken);
+
+        public async Task UpdateAsync(Product product, CancellationToken cancellationToken = default)
+            => await _context.Products
+                .ReplaceOneAsync(x => x.Id == product.Id, product, cancellationToken: cancellationToken);
+
+        public async Task DeleteAsync(Guid id, CancellationToken cancellationToken = default)
+            => await _context.Products
+                .DeleteOneAsync(x => x.Id == id, cancellationToken);
+    }
 }
