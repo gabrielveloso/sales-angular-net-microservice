@@ -71,6 +71,7 @@ The project follows **Clean Architecture** principles with the following layers:
 
 ### Microservices Communication Diagram
 
+
 ```mermaid
 graph TB
     subgraph "Products Microservice"
